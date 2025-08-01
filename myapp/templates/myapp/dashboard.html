@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Prediction Dashboard</title>
+</head>
+<body>
+    <h1>Email Prediction Dashboard</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="content">Email Content:</label><br>
+        <textarea id="content" name="content" rows="10" cols="60">{{ content }}</textarea><br><br>
+        <input type="submit" value="Predict">
+    </form>
+    {% if prediction %}
+        <h2>Prediction: <span style="color:blue">{{ prediction }}</span></h2>
+    {% endif %}
+</body>
+</html>
